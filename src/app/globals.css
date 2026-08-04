@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1a3c5e;
+  --color-primary-dark: #0f2540;
+  --color-primary-light: #2d5a8e;
+  --color-accent: #c8913a;
+  --color-accent-dark: #a8742a;
+  --color-accent-light: #e4b05a;
+  --color-neutral-50: #fafaf9;
+  --color-neutral-100: #f5f4f2;
+  --color-neutral-200: #e8e6e1;
+  --color-neutral-300: #d1cdc5;
+  --color-neutral-600: #6b6560;
+  --color-neutral-700: #4a4540;
+  --color-neutral-900: #1c1a17;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-neutral-900);
+  background-color: #fff;
+  antialiased: true;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Hero gradient overlay */
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(26, 60, 94, 0.88) 0%, rgba(15, 37, 64, 0.75) 50%, rgba(200, 145, 58, 0.25) 100%);
+}
+
+/* Gold gradient */
+.gradient-gold {
+  background: linear-gradient(135deg, #c8913a 0%, #e4b05a 100%);
+}
+
+/* Section alternating */
+.section-light {
+  background-color: #ffffff;
+}
+.section-soft {
+  background-color: #fafaf9;
+}
+.section-dark {
+  background-color: var(--color-primary-dark);
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(26, 60, 94, 0.12);
+}
+
+/* Underline animation */
+.underline-anim {
+  position: relative;
+}
+.underline-anim::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width 0.3s ease;
+}
+.underline-anim:hover::after {
+  width: 100%;
+}
+
+/* WhatsApp button pulse */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  80%, 100% { transform: scale(1.6); opacity: 0; }
+}
+.whatsapp-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25D366;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Stats counter */
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1;
+}
