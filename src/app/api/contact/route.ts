@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/db";
-import { contacts } from "@/db/schema";
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,20 +12,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    await db.insert(contacts).values({
+    console.log({
       name,
       email,
-      phone: phone || null,
-      service: service || null,
+      phone,
+      service,
       message,
     });
 
     return NextResponse.json(
-      { success: true, message: "Your message has been received. We will be in touch shortly." },
+      {
+        success: true,
+        message: "Your message has been received. We will be in touch shortly.",
+      },
       { status: 201 }
     );
   } catch (error) {
-    console.error("Contact form error:", error);
+    console.error(error);
+
     return NextResponse.json(
       { error: "Something went wrong. Please try again." },
       { status: 500 }
