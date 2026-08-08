@@ -182,7 +182,15 @@ export default function Footer() {
       <div className="border-t border-white/10 py-6 px-6">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-neutral-500 text-sm">
-            © {new Date().getFullYear()} Shoty Homes. All rights reserved.
+            © {new Date().getFullYear()} Shoty Homes. All rights reserved. Website Developed By{""}
+            <a
+            href="https://wa.me/2348139537470"
+            target="-blank"
+            rel="noopener noreferrer"
+            className="text-red-400 font-semibold hover:text-white hover:underline transition-colors"
+            >
+              Faith Chibuogwu
+            </a>
           </p>
           <div className="flex gap-6">
             <Link href="/privacy" className="text-neutral-500 hover:text-white text-sm transition-colors">
